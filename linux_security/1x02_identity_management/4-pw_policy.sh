@@ -5,7 +5,7 @@ config="$2"
 
 if ! dpkg -s "$package" >/dev/null 2>&1; then
     apt-get update
-    apt-get install -y "$1"
+    apt-get install -y $1
 fi
 
 if ! grep -q "pam_pwquality.so" "$config"; then
