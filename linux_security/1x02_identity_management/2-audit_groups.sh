@@ -1,14 +1,11 @@
 #!/bin/bash
 
-while IFS=: read -r username password uid gid info home shell
+awk -F: '$3 >= 1000 {print $1}' "$1" | while read -r username
 do
-    if [ "$uid" -ge 1000 ]; then
-        for group in disk docker shadow
-        do
-            if id -nG "$username" | tr ' ' '\n' | grep -qx "$group"; then
-                echo "$username:$group"
-            fi
-        done
-    fi
-done < "$1"
-
+    for group in disk docker shadow
+    do
+        if id -nG "$username" | tr ' ' '\n' | grep -qx "$group"; then
+            echo "$username:$group"
+        fi
+    done
+done
